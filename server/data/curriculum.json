@@ -1,0 +1,42 @@
+[
+  {
+    "day": 1,
+    "topic": "Prompt Engineering",
+    "concepts": ["Zero-shot", "Few-shot", "Chain of Thought", "System instructions", "Prompt injection"]
+  },
+  {
+    "day": 2,
+    "topic": "Embeddings & Similarity",
+    "concepts": ["Cosine similarity", "Dense vectors", "Dimensionality", "Semantic search", "Tokenization"]
+  },
+  {
+    "day": 3,
+    "topic": "Vector Databases",
+    "concepts": ["ANN search", "Indexing algorithms", "Metadata filtering", "HNSW", "Cosine vs L2 distance"]
+  },
+  {
+    "day": 4,
+    "topic": "RAG Architectures",
+    "concepts": ["Chunking strategies", "Query translation", "Re-ranking", "Context retrieval", "Hallucination mitigation"]
+  },
+  {
+    "day": 5,
+    "topic": "LLM Fine-Tuning",
+    "concepts": ["LoRA / QLoRA", "Instruction tuning", "RLHF", "Dataset preparation", "Overfitting"]
+  },
+  {
+    "day": 6,
+    "topic": "Agentic Workflows",
+    "concepts": ["Tool calling", "ReAct framework", "Stateful agents", "Memory management", "Multi-agent systems"]
+  },
+  {
+    "day": 7,
+    "topic": "Evaluation & Guardrails",
+    "concepts": ["RAGAS", "Prompt guardrails", "Output schema validation", "LlamaGuard", "Toxicity scoring"]
+  },
+  {
+    "day": 8,
+    "topic": "Model Serving & Optimization",
+    "concepts": ["Quantization", "vLLM", "FlashAttention", "Caching (KV cache)", "GPU memory layout"]
+  }
+]
