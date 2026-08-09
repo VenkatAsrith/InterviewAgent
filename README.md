@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > ### 🌐 Live Demo Deployment
-> You can access the live system here: **[InterviewOS Dashboard & Recruiter Terminal](https://interview-os-production.up.railway.app/)**  
+> You can access the live system here: **[InterviewOS Dashboard & Recruiter Terminal](https://interviewagentvinura.netlify.app/)**  
 > *Note: Deployed sandbox links are hosted on public cloud resources and are subject to expiration or resource exhaustion.*
 
 ---
@@ -23,7 +23,7 @@ Standard AI interview tools are linear, easily bluffed, lack context from candid
 
 We structured InterviewOS using a decoupled, layered event-loop:
 
-1.  **Orchestrated State Machine**: Managed by [decisionEngine.js](file:///d:/Projects%20June/InterviewAgent/server/services/decisionEngine.js), the interview cycles through 12 database-backed states (from `INITIALIZING` to `COMPLETED`), protecting against out-of-order state corruption.
+1.  **Orchestrated State Machine**: Managed by [decisionEngine.js](https://interviewagentvinura.netlify.app/), the interview cycles through 12 database-backed states (from `INITIALIZING` to `COMPLETED`), protecting against out-of-order state corruption.
 2.  **AI Cognition Parallel Pipeline**: Decoupled candidate evaluations into 6 specialized prompts:
     *   **Intent Analyzer**: Categorizes attempts (Direct, Bluff, Misunderstanding).
     *   **Concept Extractor**: Identifies technical nouns mentioned in answers.
@@ -87,7 +87,7 @@ npm run dev
 # In the client directory
 npm run dev
 ```
-Open [[http://localhost:5173/](http://localhost:5173/](https://interviewagentvinura.netlify.app/)) to navigate the portal.
+Open [https://interviewagentvinura.netlify.app/] to navigate the portal.
 
 ### 3. Run Automated Validation Suites
 Execute verification drivers directly from terminal:
