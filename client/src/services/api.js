@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://interviewagent-w8q6.onrender.com/api';
 
 /**
  * Helper to fetch with mock auth headers automatically.
@@ -88,6 +88,10 @@ export const api = {
   fetchSessionState: (sessionId) => apiRequest(`/interview/session/${sessionId}`),
 
   // Fetch report (cached or generated)
-  fetchReport: (sessionId) => apiRequest(`/interview/report/${sessionId}`)
+  fetchReport: (sessionId) => apiRequest(`/interview/report/${sessionId}`),
+
+  // Fetch interview audit trail timeline events
+  fetchInterviewLog: (sessionId) => apiRequest(`/interview/log/${sessionId}`)
 };
 export default api;
+

@@ -121,9 +121,12 @@ export default function CandidateSelection() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-textPrimary py-12 px-6 relative selection:bg-primary selection:text-white">
-      {/* Mesh Glow */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div className="min-h-screen bg-background text-textPrimary py-12 px-6 relative">
+      {/* Ambient glow */}
+      <div className="pointer-events-none fixed inset-0">
+        <div className="absolute top-[-10%] right-[10%] w-[600px] h-[400px] rounded-full blur-[150px]"
+          style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)' }} />
+      </div>
 
       <div className="max-w-6xl mx-auto space-y-8">
         
@@ -136,25 +139,26 @@ export default function CandidateSelection() {
             >
               &larr; Exit to Landing
             </button>
-            <h1 className="text-3xl font-heading font-black tracking-tight text-white">Candidate Lifecycle Management</h1>
+            <h1 className="text-2xl font-heading font-semibold tracking-tight text-white">Candidate Lifecycle Management</h1>
             <p className="text-textSecondary text-xs">Verify profile parameters, evaluate upskilling milestones, and configure interview matrices.</p>
           </div>
 
           <button
             onClick={() => setShowRegForm(true)}
-            className="bg-primary hover:bg-primary/95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shadow-lg shadow-primary/20 flex items-center gap-1.5 border border-primary/25"
+            className="pink-pill text-white text-xs font-semibold px-5 py-2.5 flex items-center gap-1.5"
+            style={{ boxShadow: '0 4px 20px rgba(59,130,246,0.3)' }}
           >
-            <Plus className="h-4 w-4" /> Onboard Candidate
+            <Plus className="h-3.5 w-3.5" /> Onboard Candidate
           </button>
         </div>
 
         {/* Modal form overlay for Onboarding Registration */}
         {showRegForm && (
           <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-            <div className="bg-surface border border-white/5 rounded-3xl p-8 max-w-lg w-full shadow-2xl space-y-6 animate-in fade-in zoom-in-95 duration-200">
+            <div className="surface-card max-w-lg w-full p-8 space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-heading font-extrabold text-lg text-white">Candidate Onboarding Form</h3>
+                  <h3 className="font-heading font-semibold text-base text-white">Candidate Onboarding Form</h3>
                   <p className="text-textSecondary text-xs">Register technical candidate parameters into DB</p>
                 </div>
                 <button 

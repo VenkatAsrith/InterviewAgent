@@ -40,7 +40,9 @@ router.post(
 // Get live session state (Public or Gated - public for dashboard polling convenience)
 router.get('/interview/session/:sessionId', interviewController.getSession);
 
-// Report (Gated - generates recruiter summary)
+// Interview Log endpoint (timeline)
+router.get('/interview/log/:sessionId', mockAuth, interviewController.getInterviewLog);
+
 router.get('/interview/report/:sessionId', mockAuth, interviewController.report);
 
 export default router;

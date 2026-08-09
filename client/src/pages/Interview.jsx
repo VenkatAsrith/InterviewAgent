@@ -117,11 +117,14 @@ export default function Interview() {
   if (error && !session) {
     return (
       <div className="min-h-screen bg-background text-textPrimary flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-surface border border-white/5 rounded-2xl p-6 text-center space-y-4">
-          <AlertCircle className="h-10 w-10 text-danger mx-auto" />
-          <h3 className="font-heading font-semibold text-lg">Platform Error</h3>
-          <p className="text-textSecondary text-sm">{error}</p>
-          <button onClick={() => window.location.reload()} className="w-full bg-primary hover:bg-primary/90 py-2 rounded-xl text-xs font-semibold transition">Retry</button>
+        <div className="surface-card max-w-md w-full p-7 text-center space-y-5">
+          <div className="h-12 w-12 rounded-full mx-auto flex items-center justify-center" style={{ background: 'rgba(244,63,94,0.1)', border: '1px solid rgba(244,63,94,0.2)' }}>
+            <AlertCircle className="h-5 w-5" style={{ color: '#F43F5E' }} />
+          </div>
+          <h3 className="font-heading font-bold text-base">Platform Error</h3>
+          <p className="text-xs" style={{ color: '#6B677A' }}>{error}</p>
+          <button onClick={() => window.location.reload()} className="pink-pill text-white py-2.5 text-xs font-semibold w-full"
+            style={{ boxShadow: '0 4px 20px rgba(59,130,246,0.3)' }}>Retry</button>
         </div>
       </div>
     );
@@ -130,32 +133,29 @@ export default function Interview() {
   // 2. PLANNING PHASE: Steps animation loader
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-background text-textPrimary flex items-center justify-center p-6 font-body selection:bg-primary">
-        <div className="max-w-md w-full bg-surface border border-white/5 rounded-3xl p-8 space-y-8 shadow-2xl relative">
-          <div className="flex items-center gap-2">
-            <Loader2 className="h-5 w-5 text-primary animate-spin" />
-            <span className="text-[10px] text-textSecondary uppercase tracking-widest font-code">AI Compiler active</span>
+      <div className="min-h-screen bg-background text-textPrimary flex items-center justify-center p-6 font-body">
+        <div className="surface-card max-w-md w-full p-8 space-y-7">
+          <div className="flex items-center gap-3">
+            <div className="h-8 w-8 rounded-xl flex items-center justify-center animate-pink-pulse"
+              style={{ background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.25)' }}>
+              <Loader2 className="h-4 w-4 animate-spin" style={{ color: '#3B82F6' }} />
+            </div>
+            <span className="text-[10px] font-code uppercase tracking-widest" style={{ color: '#6B677A' }}>AI Compiler active</span>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-2xl font-bold font-heading">Planning Interview</h2>
-            <p className="text-textSecondary text-xs">Analyzing candidate profile parameters to compile adaptive heuristics...</p>
+            <h2 className="font-heading font-semibold text-xl tracking-tight">Planning Interview</h2>
+            <p className="text-xs font-light" style={{ color: '#6B677A' }}>Analyzing candidate profile parameters to compile adaptive heuristics...</p>
           </div>
 
-          <div className="space-y-3 font-code text-xs pt-4">
+          <div className="space-y-3 font-code text-xs">
             {planningSteps.map((step, index) => {
-              const isActive = index === planningStep;
+              const isActive    = index === planningStep;
               const isCompleted = index < planningStep;
               return (
-                <div 
-                  key={index} 
-                  className={`flex items-start gap-2.5 transition duration-300 ${
-                    isActive ? 'text-primary' : isCompleted ? 'text-success' : 'text-textSecondary/40'
-                  }`}
-                >
-                  <span className="mt-0.5">
-                    {isCompleted ? '✓' : isActive ? '▶' : '○'}
-                  </span>
+                <div key={index} className="flex items-start gap-2.5 transition duration-300"
+                  style={{ color: isActive ? '#3B82F6' : isCompleted ? '#10D48E' : '#3D3A4A' }}>
+                  <span className="mt-0.5">{isCompleted ? '✓' : isActive ? '▶' : '○'}</span>
                   <span>{step}</span>
                 </div>
               );
@@ -171,54 +171,51 @@ export default function Interview() {
     const totalTopics = session?.plan?.topicOrder?.length || 0;
     return (
       <div className="min-h-screen bg-background text-textPrimary flex items-center justify-center p-6 font-body relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="pointer-events-none fixed inset-0">
+          <div className="absolute top-[-10%] left-[20%] w-[500px] h-[400px] rounded-full blur-[140px]"
+            style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)' }} />
+        </div>
 
-        <div className="max-w-2xl w-full bg-surface border border-white/5 rounded-3xl p-8 shadow-2xl space-y-6 relative z-10">
-          
+        <div className="surface-card max-w-2xl w-full p-8 space-y-6 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center text-primary">
-              <Cpu className="h-5 w-5" />
+            <div className="h-10 w-10 rounded-2xl flex items-center justify-center"
+              style={{ background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.25)' }}>
+              <Cpu className="h-5 w-5" style={{ color: '#3B82F6' }} />
             </div>
             <div>
-              <h2 className="font-heading font-extrabold text-xl">Interview Plan Compiled</h2>
-              <p className="text-textSecondary text-[10px] font-code uppercase tracking-wider">AI Hiring Strategy Overview</p>
+              <h2 className="font-heading font-semibold text-xl tracking-tight">Interview Plan Compiled</h2>
+              <p className="text-[10px] font-code uppercase tracking-wider" style={{ color: '#6B677A' }}>AI Hiring Strategy Overview</p>
             </div>
           </div>
 
-          {/* Strategy Details */}
-          <div className="space-y-4 text-xs bg-background/50 border border-white/5 rounded-2xl p-5">
+          <div className="space-y-4 text-xs rounded-2xl p-5" style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.05)' }}>
             <div>
-              <span className="text-textSecondary block mb-1">Starting Difficulty Parameters</span>
-              <span className="font-semibold text-white capitalize flex items-center gap-1">
-                <Zap className="h-3.5 w-3.5 text-primary fill-current" /> {session.plan.startingDifficulty} Difficulty
+              <span className="block mb-1" style={{ color: '#6B677A' }}>Starting Difficulty Parameters</span>
+              <span className="font-semibold text-textPrimary capitalize flex items-center gap-1">
+                <Zap className="h-3.5 w-3.5" style={{ color: '#3B82F6' }} /> {session.plan.startingDifficulty} Difficulty
               </span>
             </div>
-
-            <div className="h-px bg-white/5"></div>
-
+            <div className="h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
             <div>
-              <span className="text-textSecondary block mb-1">Assigned Assessable Topics ({totalTopics})</span>
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <span className="block mb-2" style={{ color: '#6B677A' }}>Assigned Assessable Topics ({totalTopics})</span>
+              <div className="flex flex-wrap gap-1.5">
                 {session.plan.topicOrder.map((t, i) => (
-                  <span key={i} className="bg-primary/5 border border-primary/10 text-primary px-2.5 py-0.5 rounded text-[10px]">
-                    {t}
-                  </span>
+                  <span key={i} className="badge badge-pink">{t}</span>
                 ))}
               </div>
             </div>
-
             {session.plan.prerequisiteNotes?.length > 0 && (
               <>
-                <div className="h-px bg-white/5"></div>
+                <div className="h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
                 <div>
-                  <span className="text-warning font-semibold flex items-center gap-1 mb-1.5">
-                    <ShieldAlert className="h-4 w-4" /> Strategy Warnings / Notes
+                  <span className="font-semibold flex items-center gap-1 mb-1.5" style={{ color: '#F59E0B' }}>
+                    <ShieldAlert className="h-3.5 w-3.5" /> Strategy Warnings
                   </span>
-                  <div className="space-y-1 pl-5 list-disc text-textSecondary font-light">
-                    {session.plan.prerequisiteNotes.map((note, index) => (
-                      <div key={index} className="flex gap-2 items-start">
-                        <span className="h-1.5 w-1.5 rounded-full bg-warning mt-1.5 flex-shrink-0"></span>
-                        <span>{note}</span>
+                  <div className="space-y-1.5 pl-3">
+                    {session.plan.prerequisiteNotes.map((note, i) => (
+                      <div key={i} className="flex gap-2 items-start text-xs" style={{ color: '#9B9BA8' }}>
+                        <span className="h-1.5 w-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#F59E0B' }} />
+                        {note}
                       </div>
                     ))}
                   </div>
@@ -227,17 +224,15 @@ export default function Interview() {
             )}
           </div>
 
-          <div className="flex gap-3 pt-2 text-xs">
-            <button
-              onClick={() => navigate('/candidates')}
-              className="bg-background hover:bg-white/5 border border-white/5 text-textSecondary hover:text-white px-5 py-3 rounded-xl transition"
-            >
+          <div className="flex gap-3 text-xs">
+            <button onClick={() => navigate('/candidates')}
+              className="surface-card px-5 py-3 text-xs font-semibold transition-colors hover:border-white/10"
+              style={{ color: '#6B677A' }}>
               Abort Session
             </button>
-            <button
-              onClick={() => setPhase('live')}
-              className="flex-1 bg-primary hover:bg-primary/95 text-white font-semibold py-3 rounded-xl transition flex items-center justify-center gap-1 border border-primary/20 shadow-lg shadow-primary/20"
-            >
+            <button onClick={() => setPhase('live')}
+              className="flex-1 pink-pill text-white font-semibold py-3 flex items-center justify-center gap-1"
+              style={{ boxShadow: '0 6px 28px rgba(59,130,246,0.35)' }}>
               Initiate Adaptive Workspace <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -256,75 +251,63 @@ export default function Interview() {
     ? (confidenceHistory.reduce((s, c) => s + c, 0) / confidenceHistory.length * 100).toFixed(0)
     : '50';
 
+  const diffColor = currentDifficulty === 'hard' ? '#F43F5E' : currentDifficulty === 'medium' ? '#F59E0B' : '#10D48E';
+
   return (
-    <div className="min-h-screen bg-background text-textPrimary grid grid-cols-1 lg:grid-cols-12 selection:bg-primary selection:text-white font-body relative overflow-hidden">
-      
-      {/* Sidebar Control Panel (Telemetry & Metrics) */}
-      <aside className="lg:col-span-3 border-r border-white/5 bg-surface/40 p-6 flex flex-col justify-between hidden lg:flex select-none z-10">
-        <div className="space-y-8">
-          <div className="flex items-center gap-2">
-            <div className="h-7 w-7 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary font-bold text-sm">
-              Ω
-            </div>
+    <div className="min-h-screen bg-background text-textPrimary grid grid-cols-1 lg:grid-cols-12 font-body relative overflow-hidden">
+
+      {/* Sidebar Control Panel */}
+      <aside className="lg:col-span-3 hidden lg:flex flex-col justify-between select-none z-10 p-6 overflow-y-auto"
+        style={{ borderRight: '1px solid rgba(255,255,255,0.05)', background: 'rgba(13,20,35,0.65)' }}>
+        <div className="space-y-7">
+          {/* Logo */}
+          <div className="flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-xl flex items-center justify-center font-semibold text-sm"
+              style={{ background: 'linear-gradient(135deg, #3B82F6, #6366F1)', color: '#fff' }}>Ω</div>
             <div>
-              <span className="font-heading font-bold text-xs block leading-none">InterviewOS</span>
-              <span className="text-[8px] text-textSecondary uppercase tracking-widest block font-code mt-0.5">Workspace monitor</span>
+              <span className="font-heading font-semibold text-xs block text-textPrimary">InterviewOS</span>
+              <span className="text-[8px] font-code uppercase tracking-widest block mt-0.5" style={{ color: '#6B677A' }}>Workspace monitor</span>
             </div>
           </div>
 
-          {/* Session details */}
-          <div className="space-y-4">
-            <h3 className="text-[10px] font-bold uppercase tracking-widest text-textSecondary">Active Heuristics</h3>
-            
-            <div className="space-y-3.5 text-xs bg-background/50 border border-white/5 rounded-2xl p-4">
-              <div>
-                <span className="text-textSecondary text-[10px] block mb-0.5">Session ID</span>
-                <span className="font-code text-white block truncate text-[11px]">{sessionId}</span>
-              </div>
-              <div className="h-px bg-white/5"></div>
-              <div>
-                <span className="text-textSecondary text-[10px] block mb-0.5">Current Difficulty</span>
-                <span className={`font-semibold capitalize flex items-center gap-1.5 ${
-                  currentDifficulty === 'hard' ? 'text-danger' : currentDifficulty === 'medium' ? 'text-warning' : 'text-success'
-                }`}>
-                  <Zap className="h-3.5 w-3.5 fill-current" /> {currentDifficulty}
-                </span>
-              </div>
-              <div className="h-px bg-white/5"></div>
-              <div>
-                <span className="text-textSecondary text-[10px] block mb-0.5">Assessable Topics</span>
-                <span className="text-white font-semibold text-xs block">{currentIdx} of {totalTopics} topics</span>
-              </div>
-              <div className="h-px bg-white/5"></div>
-              <div>
-                <span className="text-textSecondary text-[10px] block mb-0.5">AI Engine State</span>
-                <span className="px-2.5 py-1 bg-primary/10 border border-primary/20 text-primary text-[9px] font-code font-bold uppercase rounded-md inline-block mt-0.5 animate-pulse">
-                  {session.currentState?.state || 'INITIALIZING'}
-                </span>
-              </div>
+          {/* Session heuristics */}
+          <div className="space-y-3">
+            <h3 className="font-code text-[9px] uppercase tracking-widest font-bold" style={{ color: '#6B677A' }}>Active Heuristics</h3>
+            <div className="space-y-3 text-xs rounded-2xl p-4" style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.05)' }}>
+              {[
+                { label: 'Session ID', val: <span className="font-code truncate text-[10px] text-textPrimary">{sessionId}</span> },
+                { label: 'Difficulty',  val: <span className="font-semibold capitalize flex items-center gap-1.5" style={{ color: diffColor }}><Zap className="h-3 w-3" />{currentDifficulty}</span> },
+                { label: 'Topics',      val: <span className="font-semibold text-textPrimary">{currentIdx} of {totalTopics}</span> },
+                { label: 'AI State',    val: <span className="badge badge-pink animate-pulse">{session.currentState?.state || 'INIT'}</span> }
+              ].map(({ label, val }) => (
+                <div key={label}>
+                  <span className="font-code text-[9px] uppercase tracking-wider block mb-0.5" style={{ color: '#6B677A' }}>{label}</span>
+                  {val}
+                  <div className="h-px mt-2" style={{ background: 'rgba(255,255,255,0.04)' }} />
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Topics timeline list */}
-          <div className="space-y-4">
-            <h3 className="text-[10px] font-bold uppercase tracking-widest text-textSecondary">Curriculum Sequence</h3>
-            <div className="space-y-1.5">
+          {/* Curriculum sequence */}
+          <div className="space-y-3">
+            <h3 className="font-code text-[9px] uppercase tracking-widest font-bold" style={{ color: '#6B677A' }}>Curriculum Sequence</h3>
+            <div className="space-y-1">
               {session.plan.topicOrder.map((topic, index) => {
-                const isCurrent = index === currentIdx;
+                const isCurrent   = index === currentIdx;
                 const isCompleted = index < currentIdx;
                 return (
-                  <div 
-                    key={index} 
-                    className={`flex items-center gap-2.5 text-xs p-2 rounded-xl transition duration-200 ${
-                      isCurrent ? 'bg-primary/10 border border-primary/20 text-white font-semibold' : 'text-textSecondary'
-                    }`}
-                  >
-                    <div className={`h-2.5 w-2.5 rounded-full flex items-center justify-center border ${
-                      isCompleted ? 'bg-success border-success' : isCurrent ? 'bg-primary border-primary' : 'bg-transparent border-white/20'
-                    }`}>
-                      {isCompleted && <span className="text-[6px] text-white">✓</span>}
+                  <div key={index} className="flex items-center gap-2.5 text-xs px-3 py-2 rounded-xl transition-all duration-200"
+                    style={{
+                      background: isCurrent ? 'rgba(59,130,246,0.1)' : 'transparent',
+                      border: isCurrent ? '1px solid rgba(59,130,246,0.2)' : '1px solid transparent',
+                      color: isCompleted ? '#10D48E' : isCurrent ? '#F8FAFC' : '#6B677A'
+                    }}>
+                    <div className="h-2 w-2 rounded-full flex-shrink-0 flex items-center justify-center"
+                      style={{ background: isCompleted ? '#10D48E' : isCurrent ? '#3B82F6' : 'rgba(255,255,255,0.1)' }}>
+                      {isCompleted && <span className="text-[5px] text-white">✓</span>}
                     </div>
-                    <span className="truncate text-[11px]">{topic}</span>
+                    <span className="truncate text-[11px] font-medium">{topic}</span>
                   </div>
                 );
               })}
@@ -332,130 +315,108 @@ export default function Interview() {
           </div>
         </div>
 
-        <div className="text-[9px] text-textSecondary font-code border-t border-white/5 pt-4">
+        <div className="font-code text-[9px] pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', color: '#3D3A4A' }}>
           Assessment Session active
         </div>
       </aside>
 
       {/* Center Q&A Workspace */}
-      <main className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-12 relative min-h-screen z-10">
-        
-        {/* Top metrics dashboard */}
-        <div className="flex items-center justify-between border-b border-white/5 pb-4 text-xs font-code">
+      <main className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-10 relative min-h-screen z-10">
+
+        {/* Top metrics bar */}
+        <div className="flex items-center justify-between pb-4 text-xs font-code"
+          style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div className="flex items-center gap-6">
-            <div>
-              <span className="text-textSecondary text-[10px] block">Coverage</span>
-              <span className="font-semibold text-white">{coveragePercent}%</span>
-            </div>
-            <div>
-              <span className="text-textSecondary text-[10px] block">Accuracy</span>
-              <span className="font-semibold text-white">{avgConfidence}%</span>
-            </div>
-            <div>
-              <span className="text-textSecondary text-[10px] block">Est Remaining</span>
-              <span className="font-semibold text-white">{session.estimatedRemainingMinutes || 0} min</span>
-            </div>
+            {[{ label: 'Coverage', val: `${coveragePercent}%` }, { label: 'Accuracy', val: `${avgConfidence}%` }, { label: 'Remaining', val: `${session.estimatedRemainingMinutes || 0} min` }].map(({ label, val }) => (
+              <div key={label}>
+                <span className="text-[9px] uppercase tracking-wider block" style={{ color: '#6B677A' }}>{label}</span>
+                <span className="font-bold text-textPrimary">{val}</span>
+              </div>
+            ))}
           </div>
-          
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-success animate-pulse"></span>
-            <span className="text-textSecondary text-[10px]">Secure Assess Mode</span>
+            <span className="h-2 w-2 rounded-full animate-pink-pulse" style={{ background: '#10D48E' }} />
+            <span className="h-2 w-2 rounded-full animate-blue-pulse" style={{ background: '#3B82F6' }} />
+            <span className="text-[9px]" style={{ color: '#6B677A' }}>Secure Mode</span>
           </div>
         </div>
 
         {/* Live Feedback overlay popup */}
         {showFeedback && lastEvaluation && (
-          <div className="absolute inset-0 bg-background/95 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-            <div className="max-w-md w-full bg-surface border border-white/5 rounded-3xl p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="absolute inset-0 backdrop-blur-md z-50 flex items-center justify-center p-6"
+            style={{ background: 'rgba(6,8,19,0.95)' }}>
+            <div className="surface-card max-w-md w-full p-7 space-y-5">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-primary">
-                  <Award className="h-5 w-5" />
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center"
+                  style={{ background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.25)' }}>
+                  <Award className="h-5 w-5" style={{ color: '#3B82F6' }} />
                 </div>
                 <div>
-                  <h3 className="font-heading font-extrabold text-base text-white">Answer Registered</h3>
-                  <p className="text-textSecondary text-[10px]">AI Evaluator diagnostics compiled</p>
+                  <h3 className="font-heading font-bold text-sm text-textPrimary">Answer Registered</h3>
+                  <p className="text-[10px] font-code" style={{ color: '#6B677A' }}>AI Evaluator diagnostics compiled</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 bg-background/50 border border-white/5 rounded-xl p-3 text-xs">
+              <div className="grid grid-cols-2 gap-4 rounded-xl p-4 text-xs"
+                style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <div>
-                  <span className="text-textSecondary text-[10px] block mb-0.5">Correctness Rating</span>
-                  <span className={`font-bold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded inline-block border ${
-                    lastEvaluation.correctness === 'correct' 
-                      ? 'bg-success/5 border-success/15 text-success' 
-                      : lastEvaluation.correctness === 'partially_correct' 
-                        ? 'bg-warning/5 border-warning/15 text-warning' 
-                        : 'bg-danger/5 border-danger/15 text-danger'
-                  }`}>
-                    {lastEvaluation.correctness.replace('_', ' ')}
-                  </span>
+                  <span className="font-code text-[9px] uppercase tracking-wider block mb-1" style={{ color: '#6B677A' }}>Correctness</span>
+                  <span className={`badge ${
+                    lastEvaluation.correctness === 'correct' ? 'badge-success'
+                    : lastEvaluation.correctness === 'partially_correct' ? 'badge-warning'
+                    : 'badge-danger'
+                  }`}>{lastEvaluation.correctness.replace('_', ' ')}</span>
                 </div>
                 <div>
-                  <span className="text-textSecondary text-[10px] block mb-0.5">Communication</span>
-                  <span className="font-semibold text-white capitalize">{lastEvaluation.communicationQuality}</span>
+                  <span className="font-code text-[9px] uppercase tracking-wider block mb-1" style={{ color: '#6B677A' }}>Communication</span>
+                  <span className="font-semibold text-textPrimary capitalize">{lastEvaluation.communicationQuality}</span>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-textSecondary text-[10px] font-semibold block">AI Evaluator Rationale</span>
-                <p className="text-white text-xs leading-relaxed font-light italic">
-                  "{lastEvaluation.reasoning}"
-                </p>
+                <span className="font-code text-[9px] uppercase tracking-wider block" style={{ color: '#6B677A' }}>AI Evaluator Rationale</span>
+                <p className="text-xs leading-relaxed font-light italic" style={{ color: '#C4C2CC' }}>"{lastEvaluation.reasoning}"</p>
               </div>
 
-              <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full bg-primary animate-loading-bar rounded-full" style={{ width: '100%' }}></div>
+              <div className="h-0.5 w-full rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)' }}>
+                <div className="h-full rounded-full" style={{ width: '100%', background: 'linear-gradient(90deg, #D946A8, #9B5DE5)' }} />
               </div>
             </div>
           </div>
         )}
 
-        {/* Q&A workspace content */}
+        {/* Q&A workspace */}
         <div className="my-auto max-w-2xl w-full mx-auto space-y-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              {question.topic}
-            </span>
-            
+            <span className="badge badge-pink">{question.topic}</span>
             {question.isFollowUp ? (
-              <span className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
-                <Zap className="h-3 w-3 fill-current" /> Probing Gap
-              </span>
+              <span className="badge badge-warning"><Zap className="h-2.5 w-2.5" /> Probing Gap</span>
             ) : (
-              <span className="bg-white/5 border border-white/5 text-textSecondary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                Primary Question
-              </span>
+              <span className="badge" style={{ background: 'rgba(255,255,255,0.05)', color: '#6B677A', border: '1px solid rgba(255,255,255,0.08)' }}>Primary Question</span>
             )}
-
             {question.interviewStyle && (
-              <span className={`text-[10px] font-code font-bold uppercase px-2.5 py-1 rounded-full border ${
-                ["System Design", "Architecture Review"].includes(question.interviewStyle)
-                  ? "bg-danger/5 border-danger/15 text-danger"
-                  : ["Debugging Discussion", "Performance Optimization", "Trade-off Analysis", "Edge Case Exploration"].includes(question.interviewStyle)
-                    ? "bg-warning/5 border-warning/15 text-warning"
-                    : "bg-success/5 border-success/15 text-success"
-              }`}>
-                Style: {question.interviewStyle}
-              </span>
+              <span className={`badge ${
+                ['System Design','Architecture Review'].includes(question.interviewStyle) ? 'badge-danger'
+                : ['Debugging Discussion','Performance Optimization','Trade-off Analysis','Edge Case Exploration'].includes(question.interviewStyle) ? 'badge-warning'
+                : 'badge-success'
+              }`}>Style: {question.interviewStyle}</span>
             )}
-
-            {question.expectedConcepts && question.expectedConcepts.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 ml-2 mt-1 sm:mt-0">
-                <span className="text-textSecondary text-[10px] font-code">Assessing:</span>
-                {question.expectedConcepts.map((concept, i) => (
-                  <span key={i} className="bg-white/5 border border-white/10 text-textSecondary text-[9px] font-code px-2 py-0.5 rounded">
-                    {concept}
-                  </span>
+            {question.expectedConcepts?.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                <span className="font-code text-[9px]" style={{ color: '#6B677A' }}>Assessing:</span>
+                {question.expectedConcepts.map((c, i) => (
+                  <span key={i} className="font-code text-[9px] px-2 py-0.5 rounded-md"
+                    style={{ background: 'rgba(255,255,255,0.04)', color: '#6B677A', border: '1px solid rgba(255,255,255,0.07)' }}>{c}</span>
                 ))}
               </div>
             )}
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-white leading-snug">
+            <h2 className="font-heading font-semibold text-xl sm:text-2xl leading-snug text-textPrimary tracking-tight">
               {question.questionText}
             </h2>
-            <p className="text-textSecondary text-xs font-light italic">
+            <p className="text-xs font-light italic" style={{ color: '#6B677A' }}>
               Formulate a structured response. AI Evaluator targets design decisions, architectural tradeoffs, and concept gaps.
             </p>
           </div>
@@ -464,139 +425,120 @@ export default function Interview() {
             <div className="relative">
               <textarea
                 value={answerText}
-                onChange={(e) => setAnswerText(e.target.value)}
+                onChange={e => setAnswerText(e.target.value)}
                 placeholder="Type your explanation here..."
-                required
-                disabled={submitting}
-                className="w-full h-40 bg-surface border border-white/5 focus:border-primary/50 text-white rounded-2xl p-5 text-sm placeholder:text-textSecondary/40 focus:outline-none focus:ring-1 focus:ring-primary/50 transition duration-300 resize-none font-light leading-relaxed disabled:opacity-50"
+                required disabled={submitting}
+                className="w-full h-44 rounded-2xl p-5 text-sm font-light leading-relaxed resize-none disabled:opacity-50 transition-all duration-200"
+                style={{ background: 'rgba(13,20,35,0.65)', border: '1px solid rgba(255,255,255,0.08)', color: '#F8FAFC' }}
+                onFocus={e => { e.currentTarget.style.borderColor = 'rgba(59,130,246,0.4)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.1)'; }}
+                onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'; e.currentTarget.style.boxShadow = 'none'; }}
               />
               {submitting && (
-                <div className="absolute inset-0 bg-surface/80 rounded-2xl flex items-center justify-center gap-2">
-                  <Loader2 className="h-5 w-5 text-primary animate-spin" />
-                  <span className="text-textSecondary text-xs">Evaluator compiling scores...</span>
+                <div className="absolute inset-0 rounded-2xl flex items-center justify-center gap-2"
+                  style={{ background: 'rgba(13,20,35,0.9)' }}>
+                  <Loader2 className="h-4 w-4 animate-spin" style={{ color: '#3B82F6' }} />
+                  <span className="text-xs font-code" style={{ color: '#6B677A' }}>Evaluator compiling scores...</span>
                 </div>
               )}
             </div>
 
             {error && (
-              <div className="text-danger text-xs font-semibold flex items-center gap-1">
-                <AlertCircle className="h-4 w-4" /> {error}
+              <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#F43F5E' }}>
+                <AlertCircle className="h-3.5 w-3.5" /> {error}
               </div>
             )}
 
             <div className="flex justify-end">
-              <button
-                type="submit"
-                disabled={!answerText.trim() || submitting}
-                className="bg-primary hover:bg-primary/95 text-white font-semibold text-xs px-6 py-3 rounded-xl transition shadow-lg shadow-primary/20 flex items-center gap-1.5"
-              >
+              <button type="submit" disabled={!answerText.trim() || submitting}
+                className="pink-pill text-white font-semibold text-xs px-7 py-3 flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                style={{ boxShadow: '0 4px 24px rgba(59,130,246,0.3)' }}>
                 Submit Response <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </form>
         </div>
 
-        <div className="max-w-2xl w-full mx-auto border-t border-white/5 pt-4 text-center text-textSecondary text-[9px] font-code">
+        <div className="max-w-2xl w-full mx-auto pt-4 text-center font-code text-[9px]" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', color: '#3D3A4A' }}>
           InterviewOS Secure Assess Portal — Session timeline auditing active
         </div>
       </main>
 
       {/* Right Column: AI Decision Center */}
-      <aside className="lg:col-span-3 border-l border-white/5 bg-surface/40 p-6 flex flex-col justify-between hidden lg:flex select-none z-10 overflow-y-auto max-h-screen">
-        <div className="space-y-6">
-          <div className="flex items-center gap-2 border-b border-white/5 pb-4">
-            <Terminal className="h-4 w-4 text-primary" />
-            <h3 className="font-heading font-bold text-xs">AI Decision Center</h3>
+      <aside className="lg:col-span-3 hidden lg:flex flex-col justify-between select-none z-10 p-6 overflow-y-auto max-h-screen"
+        style={{ borderLeft: '1px solid rgba(255,255,255,0.05)', background: 'rgba(13,20,35,0.65)' }}>
+        <div className="space-y-5">
+          <div className="flex items-center gap-2 pb-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+            <Terminal className="h-3.5 w-3.5" style={{ color: '#3B82F6' }} />
+            <h3 className="font-heading font-semibold text-xs text-textPrimary">AI Decision Center</h3>
           </div>
 
-          {/* AI Topic Planner Rationale */}
           {question && (
-            <div className="space-y-2 bg-background/50 border border-white/5 rounded-2xl p-4 text-xs">
-              <span className="text-textSecondary text-[10px] uppercase font-bold block">AI Topic Rationale</span>
-              <p className="text-white leading-relaxed font-light italic">
+            <div className="space-y-2 rounded-2xl p-4 text-xs"
+              style={{ background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <span className="font-code text-[9px] uppercase tracking-widest font-bold block" style={{ color: '#6B677A' }}>AI Topic Rationale</span>
+              <p className="leading-relaxed font-light italic" style={{ color: '#9B9BA8' }}>
                 "{session.plan?.topicReasonings?.find(r => r.topic === question.topic)?.reasoning || 'Diagnostic checkpoint to evaluate foundational competence.'}"
               </p>
             </div>
           )}
 
-          {/* AI Concept Evidence Tracker */}
           {(() => {
             const completedHistory = session.history?.filter(h => h.answerText && h.evaluation) || [];
             const masteredConcepts = Array.from(new Set(completedHistory.flatMap(h => h.evaluation.extractedConcepts || [])));
-            const missingConcepts = Array.from(new Set(completedHistory.flatMap(h => h.evaluation.missingConcepts || [])));
-
+            const missingConcepts  = Array.from(new Set(completedHistory.flatMap(h => h.evaluation.missingConcepts  || [])));
             return (
-              <div className="space-y-4 border-t border-white/5 pt-4">
+              <div className="space-y-4 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
                 <div>
-                  <span className="text-success text-[10px] uppercase font-bold block mb-1.5">Mastered Concepts ({masteredConcepts.length})</span>
+                  <span className="font-code text-[9px] uppercase tracking-widest font-bold block mb-2" style={{ color: '#10D48E' }}>Mastered ({masteredConcepts.length})</span>
                   {masteredConcepts.length > 0 ? (
                     <div className="flex flex-wrap gap-1">
-                      {masteredConcepts.map((c, i) => (
-                        <span key={i} className="bg-success/5 border border-success/15 text-success px-2 py-0.5 rounded text-[9px] font-code">
-                          {c}
-                        </span>
-                      ))}
+                      {masteredConcepts.map((c, i) => <span key={i} className="badge badge-success">{c}</span>)}
                     </div>
-                  ) : (
-                    <span className="text-textSecondary text-[10px] italic">Awaiting technical answers</span>
-                  )}
+                  ) : <span className="text-[10px] italic" style={{ color: '#6B677A' }}>Awaiting technical answers</span>}
                 </div>
-
                 <div>
-                  <span className="text-warning text-[10px] uppercase font-bold block mb-1.5 font-code">Identified Gaps ({missingConcepts.length})</span>
+                  <span className="font-code text-[9px] uppercase tracking-widest font-bold block mb-2" style={{ color: '#F59E0B' }}>Gaps ({missingConcepts.length})</span>
                   {missingConcepts.length > 0 ? (
                     <div className="flex flex-wrap gap-1">
-                      {missingConcepts.map((c, i) => (
-                        <span key={i} className="bg-warning/5 border border-warning/15 text-warning px-2 py-0.5 rounded text-[9px] font-code">
-                          {c}
-                        </span>
-                      ))}
+                      {missingConcepts.map((c, i) => <span key={i} className="badge badge-warning">{c}</span>)}
                     </div>
-                  ) : (
-                    <span className="text-textSecondary text-[10px] italic">None flagged yet</span>
-                  )}
+                  ) : <span className="text-[10px] italic" style={{ color: '#6B677A' }}>None flagged yet</span>}
                 </div>
               </div>
             );
           })()}
 
-          {/* Timeline Feed directly from session */}
-          <div className="space-y-4 border-t border-white/5 pt-4">
-            <span className="text-textSecondary text-[10px] uppercase font-bold block">AI Transparency Timeline</span>
-            <div className="space-y-3.5 max-h-[300px] overflow-y-auto pr-2 scrollbar-thin">
-              {session.timeline && session.timeline.length > 0 ? (
-                session.timeline.map((event, index) => {
-                  let badgeColor = 'bg-white/5 text-textSecondary border-white/5';
-                  if (event.eventType === 'evaluation') badgeColor = 'bg-success/5 text-success border-success/15';
-                  if (event.eventType === 'follow_up') badgeColor = 'bg-indigo-500/5 text-indigo-400 border-indigo-500/15';
-                  if (event.eventType === 'topic_change') badgeColor = 'bg-primary/5 text-primary border-primary/15';
-
-                  return (
-                    <div key={index} className="space-y-1 border-b border-white/5 pb-2.5">
-                      <div className="flex items-center justify-between">
-                        <span className={`text-[7px] font-code font-bold uppercase px-2 py-0.5 rounded border ${badgeColor}`}>
-                          {event.eventType}
-                        </span>
-                        <span className="text-[7px] text-textSecondary flex items-center gap-0.5 font-code">
-                          <Clock className="h-1.5 w-1.5" /> {new Date(event.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-white leading-normal font-light">
-                        {event.summary}
-                      </p>
+          <div className="space-y-3 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <span className="font-code text-[9px] uppercase tracking-widest font-bold block" style={{ color: '#6B677A' }}>AI Transparency Timeline</span>
+            <div className="space-y-3 max-h-[280px] overflow-y-auto pr-1">
+              {session.timeline?.length > 0 ? session.timeline.map((event, i) => {
+                const evtColor = event.eventType === 'evaluation' ? '#10D48E'
+                  : event.eventType === 'follow_up' ? '#F59E0B'
+                  : event.eventType === 'topic_change' ? '#3B82F6'
+                  : '#6B677A';
+                return (
+                  <div key={i} className="space-y-1 pb-2.5" style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                    <div className="flex items-center justify-between">
+                      <span className="font-code text-[7px] font-bold uppercase px-2 py-0.5 rounded-md"
+                        style={{ color: evtColor, background: `${evtColor}15`, border: `1px solid ${evtColor}25` }}>
+                        {event.eventType}
+                      </span>
+                      <span className="font-code text-[7px] flex items-center gap-0.5" style={{ color: '#3D3A4A' }}>
+                        <Clock className="h-1.5 w-1.5" />
+                        {new Date(event.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                      </span>
                     </div>
-                  );
-                })
-              ) : (
-                <div className="text-center text-textSecondary text-xs italic py-4">
-                  Timeline is currently empty.
-                </div>
+                    <p className="text-[10px] leading-normal font-light" style={{ color: '#9B9BA8' }}>{event.summary}</p>
+                  </div>
+                );
+              }) : (
+                <div className="text-center text-xs italic py-4" style={{ color: '#6B677A' }}>Timeline is currently empty.</div>
               )}
             </div>
           </div>
         </div>
 
-        <div className="text-[9px] text-textSecondary font-code border-t border-white/5 pt-4 mt-4">
+        <div className="font-code text-[9px] pt-4 mt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', color: '#3D3A4A' }}>
           All decisions explained & logged in DB
         </div>
       </aside>

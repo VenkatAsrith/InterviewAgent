@@ -369,8 +369,12 @@ class InterviewController {
       // 4. Generate report with Gemini
       const reportData = await reportService.generateReport(session.memory, history);
 
-      // 5. Calculate recommendation using rubric
-      const recommendation = recommendationService.computeRecommendation(reportData, history);
+      // 5. Calculate recommendation using rubric + live competency mastery
+      const recommendation = recommendationService.computeRecommendation(
+        reportData,
+        history,
+        session.currentState.competencyMastery   // Phase 3: pass live mastery map
+      );
 
       // 6. Save report to DB
       const report = new Report({
@@ -382,11 +386,20 @@ class InterviewController {
         systemDesign: reportData.systemDesign || 'not_assessed',
         problemSolving: reportData.problemSolving || 'moderate',
         aiEngineering: reportData.aiEngineering || 'moderate',
-        learningRoadmap: reportData.learningRoadmap || [],
+        learningRoadmap: recommendation.learningRoadmap || reportData.learningRoadmap || [],
         narrativeSummary: reportData.narrativeSummary,
-        recommendation,
+        recommendation: {
+          label: recommendation.label,
+          overallCompetencyScore: recommendation.overallCompetencyScore,
+          supportingStrengths: recommendation.supportingStrengths,
+          supportingGaps: recommendation.supportingGaps,
+          competencyBreakdown: recommendation.competencyBreakdown || {},
+          learningRoadmap: recommendation.learningRoadmap || [],
+          evidenceItems: recommendation.evidenceItems || []
+        },
         skillRadar: reportData.skillRadar
       });
+
 
       await report.save();
 

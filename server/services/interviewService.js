@@ -7,6 +7,68 @@ import { memoryService } from './memoryService.js';
 import { decisionEngine } from './decisionEngine.js';
 import Candidate from '../models/candidate.js';
 
+// Cross-competency prerequisite spillover map:
+// When a topic is mastered, related prerequisite topics also get partial credit.
+const COMPETENCY_PREREQUISITES = {
+  "RAG Architectures": ["Embeddings & Similarity", "Vector Databases"],
+  "Vector Databases": ["Embeddings & Similarity"],
+  "Agentic Workflows": ["Prompt Engineering", "LLM Fine-Tuning"],
+  "Evaluation & Guardrails": ["Prompt Engineering", "Agentic Workflows"],
+  "Model Serving & Optimization": ["LLM Fine-Tuning"],
+  "LLM Fine-Tuning": ["Prompt Engineering", "Embeddings & Similarity"]
+};
+
+/**
+ * Computes the mastery delta for a topic based on evaluation result.
+ * Returns a numeric delta (positive = improved, negative = regressed).
+ */
+function computeMasteryDelta(evaluation) {
+  let delta = 0;
+
+  // Base delta from correctness
+  if (evaluation.correctness === 'correct') delta += 15;
+  else if (evaluation.correctness === 'partially_correct') delta += 5;
+  else delta -= 10; // incorrect
+
+  // Confidence bonus/penalty
+  const conf = evaluation.confidenceScore ?? 0.5;
+  if (conf >= 0.8) delta += 5;
+  else if (conf < 0.3) delta -= 5;
+
+  // Difficulty bonus: answering hard questions correctly is worth more
+  if (evaluation.difficultySignal === 'increase') delta += 5;
+  else if (evaluation.difficultySignal === 'decrease') delta -= 3;
+
+  return delta;
+}
+
+/**
+ * Updates the competencyMastery map on a session for a given topic.
+ * Also propagates a spillover delta to prerequisite topics.
+ */
+function updateCompetencyMastery(session, topic, delta) {
+  const mastery = session.currentState.competencyMastery;
+
+  // Update target topic (clamp 0–100)
+  const current = mastery.get(topic) ?? 50;
+  mastery.set(topic, Math.max(0, Math.min(100, current + delta)));
+
+  // Spillover to prerequisites at 40% of the delta
+  const prereqs = COMPETENCY_PREREQUISITES[topic] || [];
+  const spilloverDelta = Math.round(delta * 0.4);
+  if (spilloverDelta !== 0) {
+    prereqs.forEach(prereqTopic => {
+      if (mastery.has(prereqTopic)) {
+        const prereqCurrent = mastery.get(prereqTopic);
+        mastery.set(prereqTopic, Math.max(0, Math.min(100, prereqCurrent + spilloverDelta)));
+      }
+    });
+  }
+
+  // Mark the Map as modified so Mongoose detects the change
+  session.markModified('currentState.competencyMastery');
+}
+
 class InterviewService {
   /**
    * Starts a new interview session for a candidate.
@@ -65,7 +127,21 @@ class InterviewService {
     session.plan = plan;
     session.currentState.currentDifficulty = plan.startingDifficulty || 'medium';
     session.estimatedRemainingMinutes = plan.topicOrder.length * 3;
+
+    // ── Phase 2: Initialize competencyMastery baseline from plan topics ──
+    // Base = 50 (neutral). Adjust using candidate's historical signals.
+    const strongTopics = new Set(candidate.historicalSignals?.strongTopics || []);
+    const weakTopics   = new Set(candidate.historicalSignals?.weakTopics   || []);
+    plan.topicOrder.forEach(topic => {
+      let baseline = 50;
+      if (strongTopics.has(topic)) baseline = 65;
+      else if (weakTopics.has(topic)) baseline = 35;
+      session.currentState.competencyMastery.set(topic, baseline);
+    });
+    session.markModified('currentState.competencyMastery');
+
     await session.save();
+
 
     // 4. Move to DECISION and finalize blueprint strategy
     await decisionEngine.transitionTo(sessionId, 'DECISION', 'Interview blueprint compiled. Difficulty thresholds and topic sequence loaded.');
@@ -276,6 +352,18 @@ class InterviewService {
 
     const confidence = evaluation.confidenceScore !== undefined ? evaluation.confidenceScore : 0.5;
     memory.confidenceHistory.push(confidence);
+
+    // ── Phase 2: Update competencyMastery for the answered topic ──
+    const masteryDelta = computeMasteryDelta(evaluation);
+    updateCompetencyMastery(session, turn.topic, masteryDelta);
+    const newMasteryLevel = session.currentState.competencyMastery.get(turn.topic) ?? 50;
+    console.log(`📊 [Mastery] Topic "${turn.topic}": delta=${masteryDelta > 0 ? '+' : ''}${masteryDelta}, new level=${newMasteryLevel}`);
+    await memoryService.appendTimelineEvent(
+      sessionId,
+      'evaluation',
+      `[Mastery Update] Topic "${turn.topic}": mastery ${masteryDelta >= 0 ? 'improved' : 'regressed'} by ${Math.abs(masteryDelta)} pts → ${newMasteryLevel}/100`
+    );
+
 
     // Difficulty Controller Heuristics with Decision Transparency
     let newDifficulty = session.currentState.currentDifficulty;

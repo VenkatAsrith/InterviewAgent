@@ -13,7 +13,11 @@ const recommendationSchema = new mongoose.Schema({
   },
   overallCompetencyScore: { type: Number, required: true, default: 70 },
   supportingStrengths: [String],
-  supportingGaps: [String]
+  supportingGaps: [String],
+  // Phase 3: per-topic competency breakdown, dynamic roadmap, and evidence
+  competencyBreakdown: { type: Map, of: Number, default: {} },
+  learningRoadmap: [String],
+  evidenceItems: [String]
 }, { _id: false });
 
 const reportSchema = new mongoose.Schema({

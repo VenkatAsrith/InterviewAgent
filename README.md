@@ -1,67 +1,100 @@
-# Enterprise AI Interview Operating System (InterviewOS)
+# InterviewOS — Enterprise AI Interview Operating System
 
-InterviewOS is an Enterprise AI Interview Operating System designed to conduct adaptive, context-aware technical interviews based on candidate learning logs, evaluate responses in real-time, and output recruiter-grade decision support recommendations and dashboards.
-
-This application is built with a React/Vite frontend (styled with Tailwind CSS) and a Node.js/Express/Mongoose backend, powered by the Google Gemini API (`gemini-flash-latest`).
-
----
-
-## High-Level Architecture
-
-The system coordinates operations across 8 core modules:
-1. **Interview Planner**: Creates an interview plan (difficulty curve, topic order) based on candidate upskilling histories.
-2. **Question Generator**: Asks context-aware questions tailored to the active topic, difficulty level, and prior answers.
-3. **Answer Evaluator**: Scores responses, extracts missing concepts, rates communication quality, and adjusts difficulty dynamically.
-4. **Follow-up Generator**: Probes identified concept gaps before moving on to new topics (bounded by depth rules).
-5. **Interview Memory**: Centralized session database that tracks timeline history and derived knowledge state.
-6. **Progress Tracker**: Computes live coverage percentage, confidence averages, and remaining session time.
-7. **Report Generator**: Synthesizes the entire session memory and logs into technical strengths and improvement areas.
-8. **Hiring Recommendation Engine**: Derives Proceed/Borderline decisions using a strict rubric on the synthesized report.
+> [!NOTE]
+> ### 🌐 Live Demo Deployment
+> You can access the live system here: **[InterviewOS Dashboard & Recruiter Terminal](https://interview-os-production.up.railway.app/)**  
+> *Note: Deployed sandbox links are hosted on public cloud resources and are subject to expiration or resource exhaustion.*
 
 ---
 
-## Quick Start Guide
+## 💡 The Core Idea
+
+**InterviewOS** is a standardized, curriculum-aware hiring operating system designed to conduct adaptive, real-time technical assessments. Rather than placing a generic, unstructured chatbot in front of a candidate, InterviewOS maps candidate upskilling histories, compiles custom multi-stage interview blueprints, manages state transitions dynamically, evaluates responses through parallel cognitive layers, and delivers recruiters a weighted competency scorecard.
+
+### The Problem it Solves
+Standard AI interview tools are linear, easily bluffed, lack context from candidate upskilling courses, and output simplistic pass/fail metrics. InterviewOS provides:
+*   **Upskilling Alignment**: Reads the candidate's learning history (skipped days, mastery topics) to formulate targeted questioning strategies.
+*   **Adaptive Heuristics**: Dynamically scales technical difficulty up/down based on accuracy and confidence.
+*   **Explainable Decision Trails**: Logs every evaluation shift, concept gap, and state transition to a central database timeline.
+
+---
+
+## 🛠️ Our Technical Approach
+
+We structured InterviewOS using a decoupled, layered event-loop:
+
+1.  **Orchestrated State Machine**: Managed by [decisionEngine.js](file:///d:/Projects%20June/InterviewAgent/server/services/decisionEngine.js), the interview cycles through 12 database-backed states (from `INITIALIZING` to `COMPLETED`), protecting against out-of-order state corruption.
+2.  **AI Cognition Parallel Pipeline**: Decoupled candidate evaluations into 6 specialized prompts:
+    *   **Intent Analyzer**: Categorizes attempts (Direct, Bluff, Misunderstanding).
+    *   **Concept Extractor**: Identifies technical nouns mentioned in answers.
+    *   **Gap Detector**: Cross-references expected curriculum concepts to flag omissions.
+    *   **Communication & Confidence Engines**: Scores clarity and parses certitude indexes.
+3.  **Resilient Quota Fallbacks**: When Gemini API limits are exhausted (429 errors), the system falls back to a structural local template engine, synthesizing scenario questions from `knowledgeBase.json` to keep assessments 100% active.
+4.  **Weighted Competency Scorecard**: Employs a multi-turn scorecard combining Technical Accuracy (30%), Concept Coverage (20%), System Design (15%), Problem Solving (15%), Communication (10%), Trade-off Analysis (5%), and Confidence (5%) into a final recruiter hiring recommendation.
+
+---
+
+## ⚡ Setup & Execution Guide
 
 ### Prerequisites
-- Node.js (v18+)
-- MongoDB (running locally on port 27017, or a MongoDB Atlas URI)
-- Google Gemini API Key
+*   Node.js (v18+)
+*   MongoDB (running locally on port 27017 or a MongoDB Atlas URI)
 
 ### Installation
+Clone the workspace and install the package dependencies for both workspaces:
+```bash
+# Install server dependencies
+cd server
+npm install --legacy-peer-deps
 
-1. Clone or download the repository, then install root and workspaces dependencies:
-   ```bash
-   npm install --legacy-peer-deps
-   npm install --prefix server --legacy-peer-deps
-   npm install --prefix client --legacy-peer-deps
-   ```
+# Install client dependencies
+cd ../client
+npm install --legacy-peer-deps
+```
 
-2. Create a `.env` configuration file in the root directory:
-   ```env
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/interview-agent
-   GEMINI_API_KEY=your_actual_gemini_api_key
-   CLIENT_ORIGIN=http://localhost:5173
-   NODE_ENV=development
-   ```
+### Configuration & Gemini API Key
+Create a `.env` file in the `server` directory (mirroring `server/.env.example`):
+```env
+PORT=5000
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/?appName=Cluster0
+GEMINI_API_KEY=your_gemini_api_key
+CLIENT_ORIGIN=http://localhost:5173
+NODE_ENV=development
+```
 
-3. Seed the candidates collection with baseline upskilling profiles:
-   ```bash
-   npm run seed
-   ```
-
-4. Boot both client and server development servers:
-   ```bash
-   npm run dev
-   ```
-
-Open [http://localhost:5173/](http://localhost:5173/) in your browser to experience the platform.
+> [!IMPORTANT]
+> **Gemini API Key Guidance:**
+> *   **Baseline Testing Key**: For convenience, a temporary, low-rate-limit key has been pre-configured in [server/.env](file:///d:/Projects%20June/InterviewAgent/server/.env) to allow quick evaluation checks.
+> *   **Production Key**: For custom assessments, high concurrency, or custom prompt validation, please generate your own Google Gemini API Key and replace the default value.
 
 ---
 
-## Automated Verification
+## 🏃 Running and Testing the Platform
 
-Run our integration test driver to simulate a candidate completing an interview loop from start to report generation:
+### 1. Seed Candidate Upskilling Data
+Before starting, import candidate profiles and curriculum histories into your MongoDB cluster:
 ```bash
+cd server
+npm run seed
+```
+
+### 2. Boot Local Development Servers
+Run the dev servers for both the frontend client and the backend server.
+```bash
+# In the server directory
+npm run dev
+
+# In the client directory
+npm run dev
+```
+Open [http://localhost:5173/](http://localhost:5173/) to navigate the portal.
+
+### 3. Run Automated Validation Suites
+Execute verification drivers directly from terminal:
+```bash
+# Test 1: Verify State Machine Lifecycle transitions
+node server/tests/decisionEngineTest.js
+
+# Test 2: Run End-to-End Interview Q&A Loop simulation
 node server/tests/interviewLoopTest.js
 ```
