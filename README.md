@@ -87,7 +87,7 @@ npm run dev
 # In the client directory
 npm run dev
 ```
-Open [http://localhost:5173/](http://localhost:5173/) to navigate the portal.
+Open [[http://localhost:5173/](http://localhost:5173/](https://interviewagentvinura.netlify.app/)) to navigate the portal.
 
 ### 3. Run Automated Validation Suites
 Execute verification drivers directly from terminal:
